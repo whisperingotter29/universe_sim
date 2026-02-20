@@ -1,0 +1,1093 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1">&lt;title&gt;Universe Simulator&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>* { box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: radial-gradient(circle at top, #050816, #000010 60%, #000000 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #e0e6ff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 10px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(5, 8, 20, 0.88);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(120, 150, 255, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(8px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 320px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui h1 {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0 0 6px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #bcd4ff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #9fb3ff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui input[type="text"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui input[type="number"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui input[type="range"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui select {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(8, 12, 30, 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(120, 150, 255, 0.35);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #dfe7ff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 2px 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui input[type="range"] {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui .row {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui .row &gt; div {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui button {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 6px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(160, 190, 255, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(to bottom, #1e3deb, #111859);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #f5f6ff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(to bottom, #2847ff, #151c66);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui small {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #8a9be6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#viewMode {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#infoPanel {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>right: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 260px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 8px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(5, 8, 20, 0.88);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(120, 150, 255, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 9;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#infoPanel h2 {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0 0 4px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #bcd4ff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#infoPanel p {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 2px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#timeline {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform: translateX(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 90%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 900px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 120px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(4, 6, 18, 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px 10px 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(120, 150, 255, 0.35);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 6px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#timeline h2 {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0 0 4px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #bcd4ff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#timelineEntryList {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>list-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#timelineEntryList li {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #d0d6ff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#timelineEntryList li span.scope {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #7fa7ff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-right: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#timelineEntryList li span.time {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #8a9be6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-right: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#topBar {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#simControls {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#simControls button {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 4px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#timeDisplay {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #a7b7ff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#canvasContainer {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100vw;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div id="ui"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="topBar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Universe Sim&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="timeDisplay"&gt;Year 2100.0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;Seed</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input id="seedInput" type="text" placeholder="random if blank" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;Galaxies</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="galaxyCount" type="number" min="5" max="12" value="5" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;Galaxy Density</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="galaxyDensity" type="range" min="0" max="1" step="0.01" value="0.4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;Star Types (MS / Giant / Dwarf)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="wMain" type="number" min="0" max="10" value="7" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="wGiant" type="number" min="0" max="10" value="1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="wDwarf" type="number" min="0" max="10" value="2" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;Planet Types (Rock / Gas / Ice)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="wRock" type="number" min="0" max="10" value="6" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="wGas" type="number" min="0" max="10" value="2" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="wIce" type="number" min="0" max="10" value="2" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;Life Probability</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input id="lifeProb" type="range" min="0" max="1" step="0.01" value="0.2" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button id="newUniverseBtn"&gt;New Universe&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="simControls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="pauseBtn"&gt;Pause&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="play1xBtn"&gt;1x&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="play5xBtn"&gt;5x&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="play10xBtn"&gt;10x&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;View Mode</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="viewMode"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="universe"&gt;Universe (galaxies)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="galaxy"&gt;Galaxy (systems)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value="system"&gt;System (planets)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;small&gt;Click objects to inspect. You always start on Earth in Sol.&lt;/small&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="infoPanel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2&gt;Selection&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p id="infoText"&gt;None selected. Click a galaxy, system, planet, or civ.&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="timeline"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2&gt;Timeline&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ul id="timelineEntryList"&gt;&lt;/ul&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="canvasContainer"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script type="module"&gt;</p>
+<p class="p1">import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.157/build/three.module.js";</p>
+<p class="p1">import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.157/examples/jsm/controls/OrbitControls.js";</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Utility / PRNG ---------- */</p>
+<p class="p1">// Simple seedable PRNG (Mulberry32-style)[web:28][web:34]</p>
+<p class="p1">function mulberry32(seed) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let a = seed &gt;&gt;&gt; 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return function () {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a |= 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a = (a + 0x6d2b79f5) | 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let t = Math.imul(a ^ (a &gt;&gt;&gt; 15), 1 | a);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>t = (t + Math.imul(t ^ (t &gt;&gt;&gt; 7), 61 | t)) ^ t;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return ((t ^ (t &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p1">function hashStringToSeed(str) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let h = 1779033703 ^ str.length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; str.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h = Math.imul(h ^ str.charCodeAt(i), 3432918353);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h = (h &lt;&lt; 13) | (h &gt;&gt;&gt; 19);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (h &gt;&gt;&gt; 0);</p>
+<p class="p1">}</p>
+<p class="p1">function choiceWeighted(rng, weights, keys) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let sum = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const w of weights) sum += w;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (sum &lt;= 0) return keys[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const r = rng() * sum;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let acc = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; weights.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>acc += weights[i];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (r &lt;= acc) return keys[i];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return keys[keys.length - 1];</p>
+<p class="p1">}</p>
+<p class="p1">function randRange(rng, min, max) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return min + (max - min) * rng();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Data Types (JS style) ---------- */</p>
+<p class="p1">const TechLevels = ["preFTL", "earlyFTL", "advanced", "postSingularity"];</p>
+<p class="p2"><br></p>
+<p class="p1">class Civilization {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>constructor(opts) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Object.assign(this, opts);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.relations = this.relations || {};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.discoveredByPlayer = !!this.discoveredByPlayer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p1">class TimelineEvent {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>constructor({ time, scope, title, description, civId, locationRef, tags, playerTriggered }) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.id = crypto.randomUUID();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.time = time;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.scope = scope;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.title = title;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.description = description;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.civId = civId;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.locationRef = locationRef || {};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.tags = tags || [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>this.playerTriggered = !!playerTriggered;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Universe State ---------- */</p>
+<p class="p1">const universeState = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>settings: null,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rng: null,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>galaxies: [],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>civilizations: [],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timeline: [],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timeYears: 2100,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timeSpeed: 0,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>selection: null,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>viewMode: "universe",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentGalaxy: null,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentSystem: null,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playerState: null</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Timeline UI ---------- */</p>
+<p class="p1">const timelineListEl = document.getElementById("timelineEntryList");</p>
+<p class="p1">function addTimelineEvent(ev) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.timeline.push(ev);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const li = document.createElement("li");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const scopeSpan = document.createElement("span");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>scopeSpan.className = "scope";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>scopeSpan.textContent = `[${ev.scope}]`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const timeSpan = document.createElement("span");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timeSpan.className = "time";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timeSpan.textContent = `Y${ev.time.toFixed(1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const text = document.createTextNode(`${ev.title}`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>li.appendChild(timeSpan);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>li.appendChild(scopeSpan);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>li.appendChild(text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timelineListEl.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timelineListEl.scrollTop = timelineListEl.scrollHeight;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Universe Generation ---------- */</p>
+<p class="p1">// Name helpers</p>
+<p class="p1">const greek = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta", "Theta", "Iota", "Kappa"];</p>
+<p class="p1">const syllables = ["zor", "kan", "mel", "thar", "vek", "lun", "shi", "dra", "vor", "ser", "ket", "za", "lor", "qui"];</p>
+<p class="p1">function randomName(rng) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s1 = syllables[Math.floor(rng() * syllables.length)];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s2 = syllables[Math.floor(rng() * syllables.length)];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return s1.charAt(0).toUpperCase() + s1.slice(1) + s2;</p>
+<p class="p1">}</p>
+<p class="p1">function generateUniverse(settings) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.settings = settings;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.rng = mulberry32(hashStringToSeed(settings.seed || ("seed-" + Date.now())));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.galaxies = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.civilizations = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.timeline = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.timeYears = 2100;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.selection = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.currentGalaxy = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.currentSystem = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.playerState = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timelineListEl.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Determine star count per galaxy from density slider (roughly)[web:8]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const density = settings.galaxyDensity;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const minStars = 40 + Math.floor(density * 60); <span class="Apple-converted-space">  </span>// 40–100</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const maxStars = 120 + Math.floor(density * 200); // 120–320+</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let g = 0; g &lt; settings.galaxyCount; g++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const galaxy = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: `gal-${g}`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: `${greek[g % greek.length]}-${Math.floor(universeState.rng() * 900 + 100)}`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: new THREE.Vector3(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>randRange(universeState.rng, -300, 300),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>randRange(universeState.rng, -120, 120),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>randRange(universeState.rng, -300, 300)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>type: "spiral",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stars: []</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const starCount = Math.floor(randRange(universeState.rng, minStars, maxStars));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>generateStarsForGalaxy(galaxy, starCount, settings);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>universeState.galaxies.push(galaxy);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Ensure Sol system in galaxy 0, central-ish</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ensureSolSystem();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Seed three initial alien civs</p>
+<p class="p1"><span class="Apple-converted-space">  </span>seedAlienCivilizations();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Player always starts as Humans on Earth</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const earthCiv = universeState.civilizations.find(c =&gt; c.name === "United Earth");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.playerState = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>homeCivilizationId: earthCiv.id,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentSystemId: earthCiv.homeSystemId,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentPlanetId: earthCiv.homePlanetId</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Base timeline event</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addTimelineEvent(new TimelineEvent({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>time: universeState.timeYears,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>scope: "Earth",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: "Start of Interstellar Era",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>description: "Humanity begins exploring the wider universe.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>civId: earthCiv.id,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tags: ["start"]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>buildUniverseMeshes();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateInfoPanel();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Generate spiral galaxy distribution for star systems[web:8][web:11] */</p>
+<p class="p1">function generateStarsForGalaxy(galaxy, starCount, settings) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rng = universeState.rng;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const armCount = 3 + Math.floor(rng() * 3); // 3–5 arms</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const galaxyRadius = randRange(rng, 30, 70);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const twist = randRange(rng, 1.0, 2.2);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const starTypeWeights = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>settings.starTypeWeights.mainSequence,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>settings.starTypeWeights.giant,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>settings.starTypeWeights.dwarf</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const starTypeKeys = ["mainSequence", "giant", "dwarf"];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; starCount; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const armIndex = i % armCount;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const radius = Math.abs(randRange(rng, 5, galaxyRadius));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let angle = armIndex * (Math.PI * 2 / armCount) + radius * (twist / galaxyRadius);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>angle += randRange(rng, -0.2, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const x = Math.cos(angle) * radius + randRange(rng, -2, 2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const z = Math.sin(angle) * radius + randRange(rng, -2, 2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const y = randRange(rng, -2, 2);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const starType = choiceWeighted(rng, starTypeWeights, starTypeKeys);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const system = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: `${galaxy.id}-sys-${i}`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: randomName(rng),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>galaxyId: galaxy.id,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: new THREE.Vector3(x, y, z),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>starType,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>planets: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>specialObjects: []</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>generatePlanetsForSystem(system, settings);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>galaxy.stars.push(system);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Planets + random space objects[web:8] */</p>
+<p class="p1">function generatePlanetsForSystem(system, settings) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rng = universeState.rng;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const orbits = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; 10; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>orbits.push(0.3 + i * randRange(rng, 0.3, 0.8));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>orbits.sort((a, b) =&gt; a - b);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const planetWeights = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>settings.planetTypeWeights.rocky,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>settings.planetTypeWeights.gas,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>settings.planetTypeWeights.ice</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const planetKeys = ["rocky", "gas", "ice"];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; 10; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const planetType = (function () {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// rough rule: closer = rocky, middle = mix, outer = more ice/gas</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const baseType = choiceWeighted(rng, planetWeights, planetKeys);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (orbits[i] &lt; 1.5) return "rocky";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (orbits[i] &gt; 5.5) return choiceWeighted(rng, [1, 1, 3], planetKeys);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return baseType;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const orbitRadiusAU = orbits[i];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let inHabitableBand = orbitRadiusAU &gt; 0.8 &amp;&amp; orbitRadiusAU &lt; 2.0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lifeRoll = rng();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let hasLife = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if ((planetType === "rocky" || planetType === "ice") &amp;&amp; inHabitableBand) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>hasLife = lifeRoll &lt; settings.lifeProbability;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if (planetType === "gas" &amp;&amp; rng() &lt; settings.lifeProbability * 0.1) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>hasLife = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const planet = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: `${system.id}-pl-${i}`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: `${system.name} ${i + 1}`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>starSystemId: system.id,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>planetType,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>orbitRadiusAU,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>hasLife,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>civilizationId: null</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>system.planets.push(planet);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Random space objects</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const objectCount = Math.floor(randRange(rng, 1, 4));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const objectTypes = ["asteroidBelt", "comet", "rogueStation", "nebula"];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; objectCount; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const t = objectTypes[Math.floor(rng() * objectTypes.length)];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const o = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: `${system.id}-obj-${i}`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>type: t,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: new THREE.Vector3(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>randRange(rng, -system.planets.length - 2, system.planets.length + 2),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>randRange(rng, -1.5, 1.5),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>randRange(rng, -system.planets.length - 2, system.planets.length + 2)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>description: t === "asteroidBelt"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? "Dense ring of rocky debris."</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: t === "comet"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? "Icy body on an elongated orbit."</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: t === "rogueStation"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? "Derelict orbital structure of unknown origin."</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: "Colorful gas and dust cloud."</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>system.specialObjects.push(o);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Sol + Earth */</p>
+<p class="p1">function ensureSolSystem() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const g0 = universeState.galaxies[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!g0) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const existingSol = g0.stars.find(s =&gt; s.name === "Sol");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let solSystem = existingSol;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!solSystem) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>solSystem = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: `${g0.id}-sol`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: "Sol",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>galaxyId: g0.id,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: new THREE.Vector3(0, 0, 0),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>starType: "mainSequence",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>planets: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>specialObjects: []</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>g0.stars.unshift(solSystem);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>solSystem.planets = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const earthIndex = 2;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const planetNames = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"Mercury", "Venus", "Earth", "Mars", "Jupiter",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"Saturn", "Uranus", "Neptune", "Planet Nine", "KuiperX"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const orbitAU = [0.39, 0.72, 1.0, 1.52, 5.2, 9.5, 19.2, 30.1, 45, 60];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; 10; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pType =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>i &lt;= 3 ? "rocky" :</p>
+<p class="p1"><span class="Apple-converted-space">      </span>i &lt;= 5 ? "gas" : "ice";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hasLife = i === earthIndex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const p = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: `${solSystem.id}-pl-${i}`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: planetNames[i],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>starSystemId: solSystem.id,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>planetType: pType,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>orbitRadiusAU: orbitAU[i],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>hasLife,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>civilizationId: null</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>solSystem.planets.push(p);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Initial civs: Humans + 3 aliens */</p>
+<p class="p1">function seedAlienCivilizations() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rng = universeState.rng;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const civs = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Humans on Earth</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const solGalaxy = universeState.galaxies[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const solSystem = solGalaxy.stars.find(s =&gt; s.name === "Sol");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const earth = solSystem.planets.find(p =&gt; p.name === "Earth");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const humans = new Civilization({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "civ-human",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: "United Earth",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>speciesName: "Human",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>appearanceDesc: "Bipedal primates with advanced digital technology.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>homeSystemId: solSystem.id,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>homePlanetId: earth.id,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>techLevel: "earlyFTL",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>personality: "trader",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>relations: {}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>earth.civilizationId = humans.id;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>civs.push(humans);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function pickRandomHabitablePlanet() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const allSystems = universeState.galaxies.flatMap(g =&gt; g.stars);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const candidates = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (const s of allSystems) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const p of s.planets) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!p.civilizationId &amp;&amp; (p.planetType === "rocky" || p.planetType === "ice") &amp;&amp; p.hasLife) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>candidates.push({ system: s, planet: p });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (candidates.length === 0) return null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return candidates[Math.floor(rng() * candidates.length)];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const templates = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: "Zha'Lor Compact",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>speciesName: "Zha'Lor",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appearanceDesc: "Bioluminescent aquatic beings in articulated pressure suits.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>techLevel: "earlyFTL",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>personality: "trader"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: "Keth Dominion",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>speciesName: "Keth",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appearanceDesc: "Tall, chitin-armored, four-armed warriors with crest-like horns.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>techLevel: "advanced",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>personality: "militarist"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: "Seren Ascendancy",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>speciesName: "Seren",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appearanceDesc: "Semi-translucent energy-based forms inhabiting crystalline shells.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>techLevel: "postSingularity",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>personality: "scientist"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; templates.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const loc = pickRandomHabitablePlanet();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!loc) break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const t = templates[i];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const civ = new Civilization({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: `civ-alien-${i}`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: t.name,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>speciesName: t.speciesName,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appearanceDesc: t.appearanceDesc,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>homeSystemId: loc.system.id,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>homePlanetId: loc.planet.id,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>techLevel: t.techLevel,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>personality: t.personality,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>relations: {}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>loc.planet.civilizationId = civ.id;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>civs.push(civ);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>addTimelineEvent(new TimelineEvent({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>time: universeState.timeYears,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scope: "Civilization",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title: `${t.name} arise as a spacefaring power`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>description: "",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>civId: civ.id,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>locationRef: { systemId: loc.system.id, planetId: loc.planet.id },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tags: ["origin"]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Initialize relations</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const a of civs) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a.relations = {};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (const b of civs) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (a.id === b.id) continue;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.relations[b.id] = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>attitude: (a.id === humans.id || b.id === humans.id) ? 10 : 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tradeTreaty: false,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alliance: false,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>atWar: false</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.civilizations = civs;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- AI Step (simple diplomacy) ---------- */</p>
+<p class="p1">// Inspired by 4X diplomacy attitude + treaties model[web:12][web:18]</p>
+<p class="p1">function computeAttitude(a, b) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let base = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (a.personality === "trader") base += 20;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (a.personality === "militarist") base -= 10;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (a.personality === "scientist") base += 5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rel = a.relations[b.id];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!rel) return base;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (rel.tradeTreaty) base += 15;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (rel.alliance) base += 30;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (rel.atWar) base -= 50;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return rel.attitude + base;</p>
+<p class="p1">}</p>
+<p class="p1">function aiStep(dtYears) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const civs = universeState.civilizations;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rng = universeState.rng;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const civ of civs) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (const other of civs) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (civ.id === other.id) continue;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rel = civ.relations[other.id];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!rel) continue;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// drift attitude slowly toward neutral</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (rel.attitude &gt; 0) rel.attitude -= dtYears * 0.1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (rel.attitude &lt; 0) rel.attitude += dtYears * 0.1;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const score = computeAttitude(civ, other);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!rel.tradeTreaty &amp;&amp; score &gt; 60 &amp;&amp; rng() &lt; 0.01 * dtYears) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rel.tradeTreaty = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>other.relations[civ.id].tradeTreaty = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addTimelineEvent(new TimelineEvent({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>time: universeState.timeYears,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>scope: "Civilization",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: `${civ.name} signs trade treaty with ${other.name}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>civId: civ.id,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>locationRef: {},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tags: ["trade"]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (!rel.atWar &amp;&amp; score &lt; -50 &amp;&amp; rng() &lt; 0.005 * dtYears) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rel.atWar = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>other.relations[civ.id].atWar = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addTimelineEvent(new TimelineEvent({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>time: universeState.timeYears,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>scope: "Civilization",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: `${civ.name} declares war on ${other.name}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>civId: civ.id,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tags: ["war"]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// simple tech progression</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const idx = TechLevels.indexOf(civ.techLevel);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (idx &gt;= 0 &amp;&amp; idx &lt; TechLevels.length - 1) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (Math.random() &lt; 0.0003 * dtYears * (idx + 1)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>civ.techLevel = TechLevels[idx + 1];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addTimelineEvent(new TimelineEvent({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>time: universeState.timeYears,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>scope: "Civilization",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: `${civ.name} advances to ${civ.techLevel}.`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>civId: civ.id,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tags: ["tech"]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Three.js Setup ---------- */</p>
+<p class="p1">const container = document.getElementById("canvasContainer");</p>
+<p class="p1">const renderer = new THREE.WebGLRenderer({ antialias: true });</p>
+<p class="p1">renderer.setPixelRatio(window.devicePixelRatio);</p>
+<p class="p1">renderer.setSize(window.innerWidth, window.innerHeight);</p>
+<p class="p1">container.appendChild(renderer.domElement);</p>
+<p class="p2"><br></p>
+<p class="p1">const scene = new THREE.Scene();</p>
+<p class="p1">scene.fog = new THREE.FogExp2(0x02020a, 0.004);</p>
+<p class="p2"><br></p>
+<p class="p1">const camera = new THREE.PerspectiveCamera(</p>
+<p class="p1"><span class="Apple-converted-space">  </span>60,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.innerWidth / window.innerHeight,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>0.1,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>2000</p>
+<p class="p1">);</p>
+<p class="p1">camera.position.set(0, 80, 160);</p>
+<p class="p2"><br></p>
+<p class="p1">const controls = new OrbitControls(camera, renderer.domElement);</p>
+<p class="p1">controls.enableDamping = true;</p>
+<p class="p1">controls.dampingFactor = 0.06;</p>
+<p class="p1">controls.rotateSpeed = 0.5;</p>
+<p class="p1">controls.zoomSpeed = 0.6;</p>
+<p class="p2"><br></p>
+<p class="p1">window.addEventListener("resize", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>camera.aspect = window.innerWidth / window.innerHeight;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>camera.updateProjectionMatrix();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderer.setSize(window.innerWidth, window.innerHeight);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* Galaxy / system / planet meshes */</p>
+<p class="p1">const galaxyGroup = new THREE.Group();</p>
+<p class="p1">const systemGroup = new THREE.Group();</p>
+<p class="p1">const planetGroup = new THREE.Group();</p>
+<p class="p1">scene.add(galaxyGroup);</p>
+<p class="p1">scene.add(systemGroup);</p>
+<p class="p1">scene.add(planetGroup);</p>
+<p class="p2"><br></p>
+<p class="p1">// Light for system view</p>
+<p class="p1">const starLight = new THREE.PointLight(0xffffff, 2, 200);</p>
+<p class="p1">scene.add(starLight);</p>
+<p class="p2"><br></p>
+<p class="p1">function buildUniverseMeshes() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Clear old</p>
+<p class="p1"><span class="Apple-converted-space">  </span>galaxyGroup.clear();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>systemGroup.clear();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>planetGroup.clear();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const galaxyGeom = new THREE.SphereGeometry(2.5, 16, 16);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const galaxyMat = new THREE.MeshBasicMaterial({ color: 0x7aa4ff });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const galaxyHaloMat = new THREE.MeshBasicMaterial({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: 0x223bff,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transparent: true,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 0.3</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const gal of universeState.galaxies) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mesh = new THREE.Mesh(galaxyGeom, galaxyMat.clone());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mesh.position.copy(gal.position);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mesh.userData = { type: "galaxy", galaxyId: gal.id };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>galaxyGroup.add(mesh);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const halo = new THREE.Mesh(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>new THREE.SphereGeometry(6, 16, 16),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>galaxyHaloMat</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>halo.position.copy(gal.position);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>galaxyGroup.add(halo);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.currentGalaxy = universeState.galaxies[0] || null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>buildSystemsForCurrentGalaxy();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* System meshes for current galaxy */</p>
+<p class="p1">function buildSystemsForCurrentGalaxy() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>systemGroup.clear();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>planetGroup.clear();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!universeState.currentGalaxy) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sysGeom = new THREE.SphereGeometry(0.7, 12, 12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const sys of universeState.currentGalaxy.stars) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const color =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sys.name === "Sol"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 0xffddaa</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: sys.starType === "mainSequence"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 0xfff1c0</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: sys.starType === "giant"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 0xff9b5c</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: 0xaabfff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mat = new THREE.MeshBasicMaterial({ color });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mesh = new THREE.Mesh(sysGeom, mat);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mesh.position.copy(sys.position);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mesh.position.add(universeState.currentGalaxy.position);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mesh.userData = { type: "system", systemId: sys.id };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>systemGroup.add(mesh);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Planet meshes for current system */</p>
+<p class="p1">function buildPlanetsForCurrentSystem() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>planetGroup.clear();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!universeState.currentSystem) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sys = universeState.currentSystem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const center = new THREE.Vector3()</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.copy(sys.position)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.add(universeState.currentGalaxy.position);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>starLight.position.copy(center);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const starGeom = new THREE.SphereGeometry(2, 16, 16);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const starMat = new THREE.MeshBasicMaterial({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: sys.name === "Sol" ? 0xffddaa : 0xffe6c7</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const starMesh = new THREE.Mesh(starGeom, starMat);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>starMesh.position.copy(center);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>starMesh.userData = { type: "system", systemId: sys.id };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>planetGroup.add(starMesh);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const planetGeom = new THREE.SphereGeometry(0.4, 10, 10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const p of sys.planets) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const color =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>p.name === "Earth"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 0x2a9df4</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: p.planetType === "rocky"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 0xb87333</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: p.planetType === "gas"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 0xd4d7ff</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: 0xc1e7ff;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mat = new THREE.MeshBasicMaterial({ color });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mesh = new THREE.Mesh(planetGeom, mat);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const angle = Math.random() * Math.PI * 2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const r = p.orbitRadiusAU * 3.0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mesh.position.set(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>center.x + Math.cos(angle) * r,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>center.y + randRange(universeState.rng, -0.3, 0.3),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>center.z + Math.sin(angle) * r</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mesh.userData = { type: "planet", planetId: p.id, systemId: sys.id };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>planetGroup.add(mesh);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Interaction (raycast) ---------- */</p>
+<p class="p1">const raycaster = new THREE.Raycaster();</p>
+<p class="p1">const mouse = new THREE.Vector2();</p>
+<p class="p1">renderer.domElement.addEventListener("mousedown", (event) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (event.button !== 0) return; // left only</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rect = renderer.domElement.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>raycaster.setFromCamera(mouse, camera);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const candidates = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (universeState.viewMode === "universe") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>candidates.push(...galaxyGroup.children);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (universeState.viewMode === "galaxy") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>candidates.push(...systemGroup.children);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>candidates.push(...planetGroup.children);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const intersects = raycaster.intersectObjects(candidates, false);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (intersects.length === 0) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const obj = intersects[0].object;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const data = obj.userData;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!data) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (data.type === "galaxy") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const gal = universeState.galaxies.find(g =&gt; g.id === data.galaxyId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (gal) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>universeState.currentGalaxy = gal;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>universeState.selection = { kind: "galaxy", ref: gal };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>buildSystemsForCurrentGalaxy();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateInfoPanel();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (data.type === "system") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const gal = universeState.currentGalaxy;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!gal) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sys = gal.stars.find(s =&gt; s.id === data.systemId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (sys) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>universeState.currentSystem = sys;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>universeState.selection = { kind: "system", ref: sys };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>buildPlanetsForCurrentSystem();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateInfoPanel();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (data.type === "planet") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const gal = universeState.currentGalaxy;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!gal) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sys = gal.stars.find(s =&gt; s.id === data.systemId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!sys) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pl = sys.planets.find(p =&gt; p.id === data.planetId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!pl) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>universeState.currentSystem = sys;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>universeState.selection = { kind: "planet", ref: pl, system: sys };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateInfoPanel();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Info Panel ---------- */</p>
+<p class="p1">const infoTextEl = document.getElementById("infoText");</p>
+<p class="p1">function updateInfoPanel() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sel = universeState.selection;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!sel) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>infoTextEl.textContent = "None selected. Click a galaxy, system, planet, or civ.";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (sel.kind === "galaxy") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const g = sel.ref;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const totalStars = g.stars.length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>infoTextEl.textContent = `Galaxy ${g.name}: ${totalStars} star systems.`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (sel.kind === "system") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const s = sel.ref;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const civHome = universeState.civilizations.find(c =&gt; c.homeSystemId === s.id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>infoTextEl.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`System ${s.name} (${s.starType}) with ${s.planets.length} planets` +</p>
+<p class="p1"><span class="Apple-converted-space">      </span>(civHome ? `. Home of ${civHome.name}.` : ".");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (sel.kind === "planet") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const p = sel.ref;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sys = sel.system;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const civ = universeState.civilizations.find(c =&gt; c.id === p.civilizationId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hasLifeStr = p.hasLife ? "Yes" : "No";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>infoTextEl.innerHTML =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`Planet ${p.name} (${p.planetType}) in ${sys.name}.&lt;br&gt;` +</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`Life: ${hasLifeStr}. ` +</p>
+<p class="p1"><span class="Apple-converted-space">      </span>(civ ? `Inhabited by ${civ.name} (${civ.speciesName}).&lt;br&gt;` : "&lt;br&gt;") +</p>
+<p class="p1"><span class="Apple-converted-space">      </span>(civ ? `Tech: ${civ.techLevel}, Personality: ${civ.personality}.` : "");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- UI Controls ---------- */</p>
+<p class="p1">const seedInput = document.getElementById("seedInput");</p>
+<p class="p1">const galaxyCountInput = document.getElementById("galaxyCount");</p>
+<p class="p1">const galaxyDensityInput = document.getElementById("galaxyDensity");</p>
+<p class="p1">const wMainInput = document.getElementById("wMain");</p>
+<p class="p1">const wGiantInput = document.getElementById("wGiant");</p>
+<p class="p1">const wDwarfInput = document.getElementById("wDwarf");</p>
+<p class="p1">const wRockInput = document.getElementById("wRock");</p>
+<p class="p1">const wGasInput = document.getElementById("wGas");</p>
+<p class="p1">const wIceInput = document.getElementById("wIce");</p>
+<p class="p1">const lifeProbInput = document.getElementById("lifeProb");</p>
+<p class="p1">const newUniverseBtn = document.getElementById("newUniverseBtn");</p>
+<p class="p1">const viewModeSelect = document.getElementById("viewMode");</p>
+<p class="p1">const timeDisplayEl = document.getElementById("timeDisplay");</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("pauseBtn").onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.timeSpeed = 0;</p>
+<p class="p1">};</p>
+<p class="p1">document.getElementById("play1xBtn").onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.timeSpeed = 0.2; // years per second</p>
+<p class="p1">};</p>
+<p class="p1">document.getElementById("play5xBtn").onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.timeSpeed = 1.0;</p>
+<p class="p1">};</p>
+<p class="p1">document.getElementById("play10xBtn").onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.timeSpeed = 3.0;</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">viewModeSelect.onchange = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>universeState.viewMode = viewModeSelect.value;</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">newUniverseBtn.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const settings = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>seed: seedInput.value.trim() || "",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>galaxyCount: parseInt(galaxyCountInput.value, 10) || 5,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>galaxyDensity: parseFloat(galaxyDensityInput.value),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>starTypeWeights: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>mainSequence: parseFloat(wMainInput.value) || 1,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>giant: parseFloat(wGiantInput.value) || 1,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dwarf: parseFloat(wDwarfInput.value) || 1</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>planetTypeWeights: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rocky: parseFloat(wRockInput.value) || 1,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gas: parseFloat(wGasInput.value) || 1,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ice: parseFloat(wIceInput.value) || 1</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>lifeProbability: parseFloat(lifeProbInput.value)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>generateUniverse(settings);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Animation Loop ---------- */</p>
+<p class="p1">let lastTime = performance.now();</p>
+<p class="p1">function animate() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>requestAnimationFrame(animate);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = performance.now();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dt = (now - lastTime) / 1000;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lastTime = now;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (universeState.timeSpeed &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dtYears = dt * universeState.timeSpeed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>universeState.timeYears += dtYears;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeDisplayEl.textContent = `Year ${universeState.timeYears.toFixed(1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>aiStep(dtYears);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>controls.update();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Adjust which groups are visible</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (universeState.viewMode === "universe") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>galaxyGroup.visible = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>systemGroup.visible = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>planetGroup.visible = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (universeState.viewMode === "galaxy") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>galaxyGroup.visible = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>systemGroup.visible = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>planetGroup.visible = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>galaxyGroup.visible = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>systemGroup.visible = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>planetGroup.visible = true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderer.render(scene, camera);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">generateUniverse({</p>
+<p class="p1"><span class="Apple-converted-space">  </span>seed: "",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>galaxyCount: 5,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>galaxyDensity: 0.4,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>starTypeWeights: { mainSequence: 7, giant: 1, dwarf: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>planetTypeWeights: { rocky: 6, gas: 2, ice: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lifeProbability: 0.2</p>
+<p class="p1">});</p>
+<p class="p1">animate();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
